@@ -154,7 +154,7 @@ Every command accepts `--json` (machine-readable output) and `-h, --help`.
 doublecrawl fetch <url> [flags]
 
       --content string       with --format markdown: full (default) or main (without menus, header, footer and asides)
-      --country string       exit country: us, de, gb, es, pl or jp
+      --country string       exit country, when the page must be seen from it: us, de, gb, es or pl (default: the exit that works best)
       --format string        raw (default: the page as the website sent it) or markdown (an HTML page as Markdown, same price)
   -H, --header stringArray   request header 'Name: value' (repeatable)
   -i, --include              print the status line and response headers
