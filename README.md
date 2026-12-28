@@ -153,16 +153,22 @@ Every command accepts `--json` (machine-readable output) and `-h, --help`.
 ```text
 doublecrawl fetch <url> [flags]
 
+      --content string       with --format markdown: full (default) or main (without menus, header, footer and asides)
       --country string       exit country: us, de, gb, es, pl or jp
+      --format string        raw (default: the page as the website sent it) or markdown (an HTML page as Markdown, same price)
   -H, --header stringArray   request header 'Name: value' (repeatable)
   -i, --include              print the status line and response headers
       --method string        GET or POST (default "GET")
+  -o, --output string        write the output to this file, not stdout, and print a one-line summary (written only once the page arrives)
       --session-id string    reuse one exit IP across requests
 ```
 
 ```sh
 # Save a page
 doublecrawl fetch https://example.com > page.html
+
+# Save a page as Markdown, without menus and footers
+doublecrawl fetch https://example.com --format markdown --content main -o page.md
 
 # Fetch from Germany, with a German Accept-Language
 doublecrawl fetch https://example.com --country de -H 'Accept-Language: de-DE'
@@ -181,6 +187,10 @@ Good to know:
   `10.0.0.0/8`, `*.internal`, ...) are rejected before anything is sent, so they cost nothing.
 - `Authorization`, `Host`, `Cookie`, hop-by-hop, `Proxy-*`, `X-Forwarded-*` and `X-DD-*` headers are set by
   DoubleCrawl and can't be overridden with `-H`.
+- `--format markdown` never fails a fetch: what is not an HTML page (JSON, a PDF, an image) or cannot be converted
+  arrives as the website sent it, and stderr says `not converted to Markdown` and why.
+- `--content main` goes by the page's own markup and can cut something you need, such as a next-page link. Fetching
+  the full page instead is a new, billed request.
 - The status line shows the outcome: **delivered** (you got the page), **absent** (the target says the page
   does not exist; billed, exit code `7`) or **refused** (the page did not arrive; not billed).
 - `fetch` waits up to 2 minutes. If no answer comes back the request may still finish and be billed: check
