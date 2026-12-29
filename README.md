@@ -2,7 +2,7 @@
 
 # DoubleCrawl CLI
 
-**Ask for a page. Get the page. From your terminal, your scripts or your AI agent, and pay only for pages that arrive.**
+**Ask for a page. Get the page. From your terminal, your scripts or your AI agent. Pay for the answer, not for our retries.**
 
 [![Latest release](https://img.shields.io/github/v/release/doubledata/doublecrawl-cli?label=release&color=2f6feb)](https://github.com/doubledata/doublecrawl-cli/releases/latest)
 [![Platforms](https://img.shields.io/badge/platforms-macOS%20%7C%20Linux%20%7C%20Windows-555)](https://github.com/doubledata/doublecrawl-cli/releases/latest)
@@ -28,8 +28,11 @@ including **+250 for starring this repo** ([how](#free-credits)).
 
 - **Pages, not proxy plumbing.** Send a URL, get the page back. DoubleCrawl handles the route to the target;
   you pick an exit country with one flag when you need one.
-- **Failed pages cost 0.** You pay for pages that arrive (and for a truthful "page missing" answer).
-  Failed tries, timeouts and our own retries are on us.
+- **Failed pages cost 0.** You pay for the answer, not for our retries: a page that arrives, and a truthful "page
+  missing" answer or a request error may be billed too (the website rejected the request as sent, so correct it, since
+  a retry gets the same answer). Failed tries and our own retries are on us. From 13 January 2027, two more cases are
+  billed: a request you stop waiting for after we started fetching, and, when you chose the exit country with
+  `--country` and the website answered, a request that brings no page, unless the failure is ours.
 - **Built for agents.** Every command speaks `--json`, exit codes are documented, and the same account works
   from the CLI, the [hosted MCP server](#use-with-ai-agents) and the Claude Code plugin.
 - **One account everywhere.** Sign in once in the browser. Credits, API keys, usage and request logs are the
