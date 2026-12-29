@@ -297,7 +297,7 @@ it as `DOUBLECRAWL_API_KEY`. `fetch` uses it; the account commands (`balance`, `
 
 ## Use with AI agents
 
-**Agents that run shell commands** (Claude Code, Codex, Cursor, Gemini CLI, ...) can use the CLI as-is:
+**Agents that run shell commands** (Claude Code, Codex, Grok Build (Cursor), Gemini CLI, ...) can use the CLI as-is:
 `doublecrawl fetch <url>` returns the page, `--json` gives structured output, and exit codes tell the agent what
 happened. Signing in with `doublecrawl login` registers the terminal as an agent you can see, limit and
 disconnect in the console.
@@ -318,7 +318,7 @@ code --add-mcp '{"name": "doublecrawl", "type": "http", "url": "https://mcp.doub
 ```
 
 ```jsonc
-// Cursor (~/.cursor/mcp.json) and most other clients
+// Grok Build, formerly Cursor (~/.cursor/mcp.json) and most other clients
 { "mcpServers": { "doublecrawl": { "url": "https://mcp.doublecrawl.com/mcp" } } }
 ```
 
