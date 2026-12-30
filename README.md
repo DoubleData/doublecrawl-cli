@@ -28,8 +28,8 @@ including **+250 for starring this repo** ([how](#free-credits)).
 
 - **Pages, not proxy plumbing.** Send a URL, get the page back. DoubleCrawl handles the route to the target;
   you pick an exit country with one flag when you need one.
-- **Failed pages cost 0.** You pay for the answer, not for our retries: a page that arrives. Failed tries and our own
-  retries are on us. From 13 January 2027 you also pay for a truthful "page missing" answer, for a request error (the
+- **Failed pages cost 0 by default.** You pay for the answer, not for our retries: a page that arrives. Failed tries and our own
+  retries are on us. You also pay for a truthful "page missing" answer, for a request error (the
   website rejected the request as sent, so correct it, since a retry gets the same answer), for a request you stop
   waiting for after we started fetching, and, when you chose the exit country with `--country` and the website
   answered, for a request that brings no page, unless the failure is ours.
@@ -195,7 +195,8 @@ Good to know:
 - `--content main` goes by the page's own markup and can cut something you need, such as a next-page link. Fetching
   the full page instead is a new, billed request.
 - The status line shows the outcome: **delivered** (you got the page), **absent** (the target says the page
-  does not exist; billed, exit code `7`) or **refused** (the page did not arrive; not billed).
+  does not exist; billed, exit code `7`) or **refused** (the page did not arrive; not billed,
+  but it may be with `--country`).
 - `fetch` waits up to 2 minutes. If no answer comes back the request may still finish and be billed: check
   `doublecrawl logs` before retrying.
 
@@ -359,7 +360,7 @@ directory, and refuses to read that file if other users can.
 | `6` | Suspended, or turned off for agents by a workspace policy |
 | `7` | `fetch` only: the page does not exist (the request was billed) |
 | `8` | `fetch` only: request error, the website rejected the request as sent; a retry returns the same answer, so correct the request (billed) |
-| `9` | `fetch` only: the page did not arrive (refused, unreached); not billed. Retry later, not before the retry-after it prints (the router already retried). `-o` leaves the file as it was |
+| `9` | `fetch` only: the page did not arrive (refused, unreached); not billed, but a request with `--country` may be (`doublecrawl logs` shows its credits). Retry later, not before the retry-after it prints (the router already retried). `-o` leaves the file as it was |
 
 ## Free credits
 
