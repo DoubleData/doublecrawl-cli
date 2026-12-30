@@ -29,7 +29,7 @@ including **+250 for starring this repo** ([how](#free-credits)).
 - **Pages, not proxy plumbing.** Send a URL, get the page back. DoubleCrawl handles the route to the target;
   you pick an exit country with one flag when you need one.
 - **Failed pages cost 0.** You pay for the answer, not for our retries: a page that arrives. Failed tries and our own
-  retries are on us. From 13 January 2027 you also pay for a truthful "page missing" answer, for a request error (the
+  retries are on us. You also pay for a truthful "page missing" answer, for a request error (the
   website rejected the request as sent, so correct it, since a retry gets the same answer), for a request you stop
   waiting for after we started fetching, and, when you chose the exit country with `--country` and the website
   answered, for a request that brings no page, unless the failure is ours.
